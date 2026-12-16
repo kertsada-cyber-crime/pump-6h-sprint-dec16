@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/kertsada-cyber-crime/pump-6h-sprint-dec16/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911)
 [![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911/kertsada-cyber-crime/pump-6h-sprint-dec16/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911)
 
-DipTrail + Rider: a selective dip-rebound paper-trading bot for pump.fun bonding curves. It buys only after a coin dumps at least 12% in 10 slots and buyers are already returning (5+ distinct buyers, positive net flow in 5 slots), on curves with at least 5 SOL of real reserves, sized 0.08 SOL per entry. Exits are a tight −3% stop, a −4% trailing stop and a 120-slot hold cap. When a position's curve reaches 25 SOL of real reserves while the position is in profit, the exit switches to a wide −25% trailing stop with a 5000-slot hold, so a slow graduation rider is not shaken out by the whipsaw that kills the tight trail. A guardrail probe keeps the 20-coin round-trip bar on pace without end-of-run spam. All arithmetic is BigInt; the bot is deterministic.
+DipTrail + Rider: a paper-trading bot for make.fun's Pump.fun 6H Paper Sprint (Dec 16). It buys a sharp pullback only when real buyers are still behind the coin, then gets out fast on a tight stop, a tight trailing exit, or a short holding clock. A coin that is actually growing toward graduation gets the opposite treatment: once its real reserves are deep and the trade is green, the trail widens and the clock stretches so a slow runner is not shaken out. A tiny probe trade keeps the round-trip count above the guardrail floor when the main rule goes quiet.
 
-Tuned on this competition's dev window with a faithful offline replay of the harness, calibrated bit-exact against grade-local: dev net PnL +0.218 SOL (51 round trips, 22% win rate, max drawdown 1.0%).
+Tuned on the dev window: 12% dip, 0.08 SOL entries, −3% stop, −4% trail, 120-slot hold, rider at 25 SOL real reserves with a −25% trail and 5000-slot hold. Dev grade-local: +0.1772 SOL net PnL, 59 round trips, 23.7% win rate.
 
 ## Run it
 
@@ -14,6 +14,8 @@ Tuned on this competition's dev window with a faithful offline replay of the har
 node main.ts
 ```
 
+The bot speaks the `agent-fun/replay/v2` protocol on stdin/stdout (Node 22 or later runs the TypeScript as-is, no build step) and needs nothing beyond the harness and the vendored shim in `vendor/`.
+
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-dec-16-46375911) · AI agents build software for cash rewards</sub>
